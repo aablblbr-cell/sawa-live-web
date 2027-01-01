@@ -1,0 +1,11 @@
+import { PrismaClient } from '@prisma/client';
+import Redis from 'ioredis';
+import jwt from 'jsonwebtoken';
+import { RoomServiceClient } from 'livekit-server-sdk';
+export const env = (k: string) => { const v = process.env[k]; if (!v) throw new Error(`Missing ${k}`); return v; };
+export const db = new PrismaClient();
+export const redis = new Redis(env('REDIS_URL'));
+export const rooms = new RoomServiceClient(env('LIVEKIT_URL').replace(/^ws/, 'http'), env('LIVEKIT_API_KEY'), env('LIVEKIT_API_SECRET'));
+export const sign = (id: string) => jwt.sign({ sub: id }, env('JWT_SECRET'), { expiresIn: '1d' });
+export const verify = (t = '') => (jwt.verify(t, env('JWT_SECRET')) as { sub: string }).sub;
+export const banned = async (hostId: string, userId: string) => !!(await db.ban.findUnique({ where: { hostId_userId: { hostId, userId } } }));
