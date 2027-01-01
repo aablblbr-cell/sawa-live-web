@@ -3,7 +3,7 @@ services:
     name: sawalif-api
     runtime: node
     plan: free
-    buildCommand: unzip -o sawalif-backend.zip && cd sawalif && npm install --include=dev && npm run build && npm run db
+    buildCommand: cd sawalif && npm install --include=dev && npm run build && npm run db
     startCommand: cd sawalif && npm start
     envVars:
       - key: DATABASE_URL
