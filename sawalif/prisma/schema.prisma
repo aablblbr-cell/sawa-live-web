@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+id String @id @default(uuid())
+username String @unique
+passwordHash String
+role String @default("user")
+wallet Wallet?
+}
+model Wallet {
+userId String @id
+user User @relation(fields: [userId], references: [id])
+coins Int @default(0)
+diamonds Int @default(0)
+}
+model LiveStream {
+id String @id @default(uuid())
+hostId String
+title String
+status String @default("live")
+createdAt DateTime @default(now())
+}
+model Moderator {
+hostId String
+userId String
+@@id([hostId, userId])
+}
+model Ban {
+hostId String
+userId String
+@@id([hostId, userId])
+}
+model Gift {
+id String @id
+name String
+price Int
+}
+model GiftTransaction {
+id String @id @default(uuid())
+liveId String
+senderId String
+receiverId String
+giftId String
+coins Int
+message String?
+key String
+createdAt DateTime @default(now())
+@@unique([senderId, key])
+@@index([receiverId, createdAt])
+}
+model WalletTransaction {
+id String @id @default(uuid())
+userId String
+coins Int @default(0)
+diamonds Int @default(0)
+refId String
+createdAt DateTime @default(now())
+@@index([userId])
+}
+model Video {
+id String @id @default(uuid())
+userId String
+title String
+key String
+ready Boolean @default(false)
+views Int @default(0)
+createdAt DateTime @default(now())
+}
+model Like {
+videoId String
+userId String
+@@id([videoId, userId])
+}
+model Comment {
+id String @id @default(uuid())
+videoId String
+userId String
+text String
+createdAt DateTime @default(now())
+}
+model Follow {
+followerId String
+followingId String
+@@id([followerId, followingId])
+}
