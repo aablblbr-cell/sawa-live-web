@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: sawalif-api
+    runtime: node
+    plan: free
+    buildCommand: unzip -o sawalif-backend.zip && cd sawalif && npm install --include=dev && npm run build && npm run db
+    startCommand: cd sawalif && npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: sawalif-db, property: connectionString}
+      - key: REDIS_URL
+        fromService: {type: keyvalue, name: sawalif-redis, property: connectionString}
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: "22"
+      # test coins for new accounts; remove before real users
+      - key: TEST_COINS
+        value: "100000"
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+  - type: keyvalue
+    name: sawalif-redis
+    plan: free
+    ipAllowList: []
+databases:
+  - name: sawalif-db
+    plan: free
