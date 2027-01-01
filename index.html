@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>لايف توك ألترا | بث مباشر ودعم</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#07070d;color:#fff;height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#app{position:relative;width:100%;max-width:440px;height:100%;overflow:hidden;background:linear-gradient(145deg,#3b0764,#090912 52%,#4c0519);box-shadow:0 20px 60px rgba(0,0,0,.9)}
+header{position:relative;z-index:30;padding:12px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 12px 4px 6px}
+.av{width:34px;height:34px;border-radius:999px;background:#e11d48;display:flex;align-items:center;justify-content:center;font-size:18px}
+.btn{border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-coin{background:rgba(245,158,11,.25);border-color:rgba(250,204,21,.55);color:#fde68a}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+#pkBar{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:6px 8px}
+.pkTop{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:999px;background:#f43f5e;overflow:hidden}
+#pkFill{height:100%;background:linear-gradient(90deg,#25f4ee,#3b82f6);transition:width .3s}
+#stage{position:absolute;left:0;right:0;top:27%;display:flex;flex-direction:column;align-items:center;z-index:10;pointer-events:none;padding:0 16px}
+#bub{background:#fff;color:#111;font-size:12px;font-weight:800;padding:8px 14px;border-radius:16px;margin-bottom:12px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#sEmoji{width:82px;height:82px;border-radius:999px;border:3px solid #fe2c55;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:40px}
+#sTopic{margin-top:8px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:12px;font-weight:700}
+#quad{position:absolute;inset:125px 0 215px 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000;z-index:15}
+.qtile{position:relative;display:flex;align-items:center;justify-content:center;font-size:40px;border:2px solid transparent;cursor:pointer}
+.qtile.act{border-color:#25f4ee}
+.qname{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800}
+footer{position:absolute;left:0;right:0;bottom:0;z-index:30;padding:12px;display:flex;flex-direction:column;gap:8px}
+#chat{height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;justify-content:flex-end;scrollbar-width:none}
+#chat::-webkit-scrollbar{display:none}
+.msg{align-self:flex-start;max-width:92%;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.52);font-size:12px;line-height:1.35}
+.msg.gold{background:rgba(245,158,11,.32);border:1px solid rgba(250,204,21,.55)}
+.inputRow{display:flex;gap:8px;align-items:center}
+#cIn{flex:1;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 14px;color:#fff;font-size:12px;outline:none}
+.round{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.round.gift{background:linear-gradient(135deg,#fe2c55,#facc15);border:none}
+.modal{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.68);display:flex;align-items:flex-end;justify-content:center}
+.modal.mid{align-items:center;padding:16px}
+.sheet{width:100%;background:#13131f;border-top:1px solid rgba(255,255,255,.15);border-radius:24px 24px 0 0;padding:16px;max-height:70%;overflow-y:auto}
+.card{width:100%;max-width:320px;background:#151523;border:1px solid rgba(250,204,21,.4);border-radius:22px;padding:18px;text-align:center}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.gbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 4px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:11px;font-weight:700}
+.hide{display:none!important}
+@keyframes fH{0%{opacity:1;transform:translateY(0) scale(.8)}100%{opacity:0;transform:translateY(-260px) scale(1.25)}}
+.fh{position:absolute;bottom:78px;left:24px;font-size:24px;animation:fH 1.7s ease-out forwards;pointer-events:none;z-index:40}
+@keyframes bG{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+.bga{position:absolute;top:50%;left:50%;text-align:center;animation:bG 2.5s ease forwards;pointer-events:none;z-index:60}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="quad" class="hide"></div>
+  <div id="stage">
+    <div id="bub" class="hide"></div>
+    <div id="sEmoji">✨</div>
+    <div id="sTopic">سوالف وتحديات مسائية</div>
+  </div>
+  <div id="hearts"></div><div id="bigGift"></div>
+  <header>
+    <div class="row">
+      <div class="pill"><div class="av" id="hEmoji">✨</div><div><div id="hName" style="font-size:12px;font-weight:900">ملاك بغداد</div><div style="font-size:10px;opacity:.75"><span id="hLikes">18,400</span> إعجاب</div></div></div>
+      <div style="display:flex;gap:6px"><button class="btn btn-coin" onclick="openM('rc')">🪙 <span id="coins">150,000</span> +</button><span class="btn">👁 <span id="vCnt">4,820</span></span></div>
+    </div>
+    <div class="strip">
+      <button class="btn" id="qBtn" onclick="toggleQuad()" style="background:rgba(37,244,238,.25);border-color:#25f4ee">⊞ صعود رباعي</button>
+      <button class="btn" onclick="openM('dare')" style="background:rgba(245,158,11,.25);border-color:#facc15">⚖️ حكم</button>
+      <button class="btn" onclick="useGlove()" style="background:rgba(249,115,22,.35);border-color:#fdba74">🥊 قفاز ×5</button>
+      <button class="btn" onclick="go(-1)">▲ السابق</button>
+      <button class="btn" onclick="go(1)">▼ التالي</button>
+    </div>
+    <div id="pkBar">
+      <div class="pkTop"><span style="color:#25f4ee" id="pkL">6,200</span><span id="pkTag" style="background:#fe2c55;padding:0 8px;border-radius:999px">PK</span><span style="color:#fb7185" id="pkR">5,800</span></div>
+      <div class="bar"><div id="pkFill" style="width:52%"></div></div>
+    </div>
+  </header>
+  <footer>
+    <div id="chat"></div>
+    <form class="inputRow" onsubmit="sendMsg(event)">
+      <input id="cIn" placeholder="اكتب تعليقك والمتابعين يردون عليك...">
+      <button type="button" class="round gift" onclick="openM('gifts')">🎁</button>
+      <button type="button" class="round" onclick="heart(3)">❤️</button>
+    </form>
+  </footer>
+  <div id="m-gifts" class="modal hide" onclick="if(event.target===this)closeM('gifts')"><div class="sheet"><div class="row"><b style="font-size:14px">صندوق الهدايا الفاخرة 🎁</b><button class="btn" onclick="closeM('gifts')">إغلاق</button></div><div class="ggrid" id="gGrid"></div></div></div>
+  <div id="m-rc" class="modal mid hide" onclick="if(event.target===this)closeM('rc')"><div class="card"><h3 style="color:#fde68a;margin-bottom:12px">🪙 شحن عملات الداعم</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="gbtn" onclick="addC(10000)">+10,000</button><button class="gbtn" onclick="addC(50000)">+50,000</button><button class="gbtn" onclick="addC(250000)">+250,000</button><button class="gbtn" onclick="addC(1000000)">+مليون!</button></div></div></div>
+  <div id="m-dare" class="modal mid hide" onclick="if(event.target===this)closeM('dare')"><div class="card"><h3 style="color:#fde68a;margin-bottom:10px">⚖️ جولة تنفيذ الأحكام</h3><div id="dareTxt" style="padding:14px;background:rgba(244,63,94,.2);border-radius:14px;margin-bottom:12px;font-weight:700">🍋 أكل نص ليمونة بقشرها مباشر!</div><button class="btn" style="width:100%;padding:10px;background:#fe2c55;border:none" onclick="rollDare()">حكم عشوائي جديد 🎲</button></div></div>
+</div>
+<script>
+const R=[
+{n:'ملاك بغداد',e:'✨',t:'سوالف وتحديات مسائية',bg:'linear-gradient(145deg,#3b0764,#090912 52%,#4c0519)',v:4820,l:18400,a:6200,b:5800},
+{n:'كابتن أحمد',e:'⚔️',t:'تحدي PK القفازات',bg:'linear-gradient(145deg,#083344,#090912 52%,#701a75)',v:7940,l:42100,a:9400,b:8900},
+{n:'قيصر العود',e:'🪕',t:'سهرة عود وطرب عراقي',bg:'linear-gradient(145deg,#451a03,#0c0a09 52%,#7c2d12)',v:3150,l:25600,a:4100,b:3900},
+{n:'البرنس أبو فهد',e:'☕',t:'ديوانية المشاهير',bg:'linear-gradient(145deg,#292524,#451a03 52%,#090912)',v:5410,l:31800,a:5200,b:4800},
+{n:'ريما جيمر',e:'🎮',t:'روم ألعاب حماسية',bg:'linear-gradient(145deg,#022c22,#090912 52%,#3b0764)',v:6230,l:39200,a:7600,b:7400}
+];
+const G=[['وردة','🌹',1],['قلب','💖',5],['قهوة','☕',10],['تاج','👑',99],['سيارة','🏎️',500],['طائرة','🛩️',1500],['أسد ذهبي','🦁',5000],['يخت','🛥️',10000],['صقر','🦅',15000],['قصر ملكي','🏰',35000],['بوغاتي','🚘',45000],['تنين','🐉',60000],['يونيفرس','🌠',150000]];
+const D=['🍋 أكل نص ليمونة بقشرها مباشر!','🎤 غناء موال عراقي 30 ثانية!','💪 20 تمرين ضغط مباشر!','😂 يتصل بصديقه ويگله أحبك!','🥸 رسم شارب بالكحل!'];
+const U=['الملك حيدر','الشيخ أبو فهد','نجم الكرادة','أمير النجف','زينب_بغداد','الأسطورة كرار'];
+let i=0,coins=150000,quad=false,glove=0,me='أبو كرم - الداعم';
+const $=x=>document.getElementById(x),fmt=n=>n.toLocaleString('en-US');
+function openM(x){$('m-'+x).classList.remove('hide')}function closeM(x){$('m-'+x).classList.add('hide')}
+function addC(n){coins+=n;$('coins').textContent=fmt(coins);closeM('rc');bub('تم شحن +'+fmt(n)+' عملة 🪙')}
+function bub(t){const b=$('bub');b.textContent=t;b.classList.remove('hide');clearTimeout(window._t);window._t=setTimeout(()=>b.classList.add('hide'),3200)}
+function chat(u,t,g){const c=$('chat'),d=document.createElement('div');d.className='msg'+(g?' gold':'');d.innerHTML='<b>'+u+':</b> '+t;c.appendChild(d);while(c.children.length>22)c.removeChild(c.firstChild);c.scrollTop=c.scrollHeight}
+function heart(n){const h=$('hearts');for(let k=0;k<n;k++){const e=document.createElement('div');e.className='fh';e.textContent=['❤️','💖','🔥'][k%3];e.style.left=(16+Math.random()*44)+'px';h.appendChild(e);setTimeout(()=>e.remove(),1750)}R[i].l+=n;$('hLikes').textContent=fmt(R[i].l)}
+function pk(){const r=R[i];$('pkL').textContent=fmt(r.a);$('pkR').textContent=fmt(r.b);$('pkFill').style.width=Math.max(8,Math.min(92,r.a/(r.a+r.b)*100))+'%'}
+function show(idx){i=(idx+R.length)%R.length;const r=R[i];$('app').style.background=r.bg;$('hName').textContent=r.n;$('hEmoji').textContent=r.e;$('sEmoji').textContent=r.e;$('sTopic').textContent=r.t;$('hLikes').textContent=fmt(r.l);$('vCnt').textContent=fmt(r.v);$('chat').innerHTML='';chat(me,'دخل البث الملكي 👑',1);bub('يا هلا بالجميع منورين البث! ❤️');pk()}
+function go(d){quad=false;$('quad').classList.add('hide');$('stage').classList.remove('hide');show(i+d)}
+function toggleQuad(){quad=!quad;$('quad').classList.toggle('hide',!quad);$('stage').classList.toggle('hide',quad);$('qBtn').textContent=quad?'⊞ إنهاء الرباعي':'⊞ صعود رباعي';if(quad){$('quad').innerHTML=R.slice(0,4).map((r,k)=>'<div class="qtile'+(k===i?' act':'')+'" style="background:'+r.bg+'" onclick="i='+k+';pk();bub(\'محدد لدعم '+r.n+'\')"><span class="qname">'+r.n+'</span>'+r.e+'</div>').join('')}}
+function useGlove(){if(coins<1000){openM('rc');return}coins-=1000;glove=30;$('coins').textContent=fmt(coins);$('pkTag').textContent='🥊×5 (30ث)';chat(me,'فعّل قفاز الضربة ×5 🔥',1)}
+function rollDare(){$('dareTxt').textContent=D[Math.floor(Math.random()*D.length)]}
+function gift(k){const g=G[k];if(coins<g[2]){closeM('gifts');openM('rc');return}coins-=g[2];$('coins').textContent=fmt(coins);const m=glove>0?5:1;R[i].a+=g[2]*m;pk();chat(me,'أرسل '+g[1]+' '+g[0]+(m>1?' 🥊×5':''),1);heart(g[2]>=500?6:2);bub(g[2]>=5000?'مستحيييل! تاج راسي '+me+' أسطورة الدعم!! 👑':'شكراً '+me+' على '+g[0]+' '+g[1]);if(g[2]>=1500){const b=$('bigGift'),d=document.createElement('div');d.className='bga';d.innerHTML='<div style="font-size:90px">'+g[1]+'</div><div style="background:#facc15;color:#000;font-weight:900;padding:4px 12px;border-radius:999px;font-size:12px">'+me+' أرسل '+g[0]+'</div>';b.appendChild(d);setTimeout(()=>d.remove(),2500)}}
+function sendMsg(e){e.preventDefault();const v=$('cIn').value.trim();if(!v)return;$('cIn').value='';chat(me,v,1);setTimeout(()=>chat(U[Math.floor(Math.random()*U.length)],'منور يا '+me+' كلامك ذهب! 🔥'),600)}
+$('gGrid').innerHTML=G.map((g,k)=>'<button class="gbtn" onclick="gift('+k+')"><span style="font-size:26px">'+g[1]+'</span><span>'+g[0]+'</span><span style="color:#fde68a">🪙 '+fmt(g[2])+'</span></button>').join('');
+show(0);
+setInterval(()=>{chat(U[Math.floor(Math.random()*U.length)],['منورين البث! 🔥','كبسووو شدو حيلكم','عاشت ايد الداعمين 👑','نريد حكم قاسي 😂'][Math.floor(Math.random()*4)]);if(glove>0){glove--;$('pkTag').textContent=glove>0?'🥊×5 ('+glove+'ث)':'PK'}},2400);
+</script>
+</body>
+</html>
